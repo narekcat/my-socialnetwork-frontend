@@ -3,3 +3,19 @@ body {
   padding: 0;
   font-family: sans-serif;
 }
+
+ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.post_title[contenteditable='true'],
+.post_body[contenteditable='true'] {
+  border: 1px solid #54bbff;
+  padding: 5px 5px;
+  border-radius: 2px;
+}
+
+.post_title, .post_body {
+  outline: none;
+}
