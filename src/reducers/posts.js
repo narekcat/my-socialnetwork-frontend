@@ -20,7 +20,6 @@ const posts = (state = [], action) => {
                 : post
             );
         case 'DELETE_POST':
-            console.log(state.filter(post => post.id !== action.id));
             return state.filter(post => post.id !== action.id);
         default:
             return state;

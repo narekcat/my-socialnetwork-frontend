@@ -48,7 +48,7 @@ class Post extends React.Component {
                     ? (
                         <ButtonGroup>
                             <Button color="secondary" onClick={this.openEditPostForm}>Edit</Button>
-                            <Button color="danger" onClick={this.onDeletePost}>Delete</Button>
+                            <Button color="danger" onClick={this.props.onDeletePost}>Delete</Button>
                         </ButtonGroup>
                     ) : (
                         <Button color="secondary" onClick={this.onSavePost}>Save</Button>
