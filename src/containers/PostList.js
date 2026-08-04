@@ -1,24 +1,63 @@
-import React from 'react';
+import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 import Post from '../components/Post';
-import { editPost, deletePost } from '../actions';
+import * as actions from '../actions';
+import FetchError from '../components/FetchError';
 
-const PostList = ({ posts, editPost, deletePost }) => (
-    <div>
-        <h2>All posts</h2>
-        <ul>
-            {posts.map(post => (
-                <Post
-                    key={post.id}
-                    {...post}
-                    onEditPost = {editPost}
-                    onDeletePost = {() => deletePost(post.id)}
+class PostList extends Component {
+    componentDidMount() {
+        this.fetchData();
+    }
+
+    componentDidUpdate() {
+        // this.fetchData();
+    }
+
+    fetchData() {
+        const { fetchPosts } = this.props;
+        fetchPosts().then(() => console.log('done!'));
+    }
+
+    render() {
+        const {
+            editPost,
+            deletePost,
+            errorMessage,
+            posts,
+            isFetching 
+        } = this.props;
+
+        if (isFetching && !posts.length) {
+            return <p>Loading...</p>;
+        }
+
+        if (errorMessage && !posts.length) {
+            return (
+                <FetchError
+                    message={errorMessage}
+                    onRetry={() => this.fetchData()}
                 />
-            ))}
-        </ul>
-    </div>
-)
+            );
+        }
+
+        return (
+            <div>
+                <h2>All posts</h2>
+                <ul>
+                    {posts.map(post => (
+                        <Post
+                            key={post.id}
+                            {...post}
+                            onEditPost={editPost}
+                            onDeletePost={() => deletePost(post.id)}
+                        />
+                    ))}
+                </ul>
+            </div>
+        );
+    }
+}
 
 PostList.propTypes = {
     posts: PropTypes.arrayOf(
@@ -32,15 +71,12 @@ PostList.propTypes = {
 }
 
 const mapStateToProps = state => ({
-    posts: state.posts
-});
-
-const mapDispatchToProps = dispatch => ({
-    editPost: (id, title, body) => dispatch(editPost(id, title, body)),
-    deletePost: id => dispatch(deletePost(id))
+    posts: state.posts,
+    errorMessage: state.errorMessage,
+    isFetching: state.isFetching
 });
 
 export default connect(
     mapStateToProps,
-    mapDispatchToProps
+    actions
 )(PostList)

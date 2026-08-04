@@ -1,20 +1,51 @@
-import { v4 } from 'uuid';
+import * as api from '../api';
+import { getIsFetching } from '../reducers';
 
-export const addPost = (title, body) => ({
-    type: 'ADD_POST',
-    id: v4(),
-    title,
-    body
-});
+export const fetchPosts = () => (dispatch, getState) => {
+    if (getIsFetching(getState())) {
+        return Promise.resolve();
+    }
 
-export const editPost = (id, title, body) => ({
-    type: 'EDIT_POST',
-    id,
-    title,
-    body
-});
+    dispatch({
+        type: 'FETCH_POSTS_REQUEST'
+    });
 
-export const deletePost = (id) => ({
-    type: 'DELETE_POST',
-    id
-});
+    return api.fetchPosts().then(
+        response => {
+            dispatch({
+                type: 'FETCH_POSTS_SUCCESS',
+                response
+            })
+        },
+        error => {
+            dispatch({
+                type: 'FETCH_POSTS_FAILURE',
+                message: error.message || 'Something went wrong.'
+            })
+        }
+    );
+};
+
+export const addPost = (title, body) => (dispatch) =>
+    api.addPost(title, body).then(response => {
+        dispatch({
+            type: 'ADD_POST_SUCCESS',
+            response
+        });
+    });
+
+export const editPost = (id, title, body) => (dispatch) =>
+    api.editPost(id, title, body).then(response => {
+        dispatch({
+            type: 'EDIT_POST_SUCCESS',
+            response
+        });
+    });
+
+export const deletePost = (id) => (dispatch) =>
+    api.deletePost(id).then(response => {
+        dispatch({
+            type: 'DELETE_POST_SUCCESS',
+            response
+        });
+    });

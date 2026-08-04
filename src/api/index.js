@@ -4,15 +4,15 @@ const fakeDatabase = {
     posts: [{
         id: v4(),
         title: 'JavaScript',
-        description: 'JavaScript description ...'
+        body: 'JavaScript body ...'
     }, {
         id: v4(),
         title: 'Java',
-        description: 'Java description ...'
+        body: 'Java body ...'
     }, {
         id: v4(),
         title: 'Ruby',
-        description: 'Ruby description ...'
+        body: 'Ruby body ...'
     }]
 };
 
@@ -28,34 +28,34 @@ export const fetchPosts = () =>
         return fakeDatabase.posts;
     });
 
-export const addPost = (title, description) =>
+export const addPost = (title, body) =>
     delay(500).then(() => {
         const post = {
             id: v4(),
             title,
-            description
+            body
         };
         fakeDatabase.posts.push(post);
         return post;
     });
 
-export const editPost = (id, newTitle, newDescription) =>
+export const editPost = (id, newTitle, newbody) =>
     delay(500).then(() => {
         const post = fakeDatabase.posts.find(p => p.id === id);
         if (!post) {
             throw new Error(`Post with id: ${id} not found.`);
         }
         post.title = newTitle;
-        post.description = newDescription;
+        post.body = newbody;
         return post;
     });
 
 export const deletePost = (id) => 
     delay(500).then(() => {
-        const post = fakeDatabase.posts.find(p => p.id === id);
-        if (!post) {
+        const postIdx = fakeDatabase.posts.findIndex(p => p.id === id);
+        if (postIdx === -1) {
             throw new Error(`Post with id: ${id} not found.`);
         }
-        fakeDatabase = fakeDatabase.filter(p => p.id !== id);
-        return true;
+        fakeDatabase.posts.splice(postIdx, 1);
+        return id;
     });
