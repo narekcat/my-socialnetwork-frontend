@@ -4,7 +4,7 @@
   "private": true,
   "description": "Narek Vardzelyan's My Social Network frontend, evolved from the original 2018 React and Redux prototype.",
   "type": "module",
-  "packageManager": "pnpm@11.9.0",
+  "packageManager": "npm@11.19.0",
   "engines": {
     "node": ">=24.0.0"
   },
@@ -34,7 +34,7 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.9.0",
-    "jsdom": "^30.0.1",
+    "jsdom": "^29.1.1",
     "vite": "^8.2.0",
     "vitest": "^4.1.10"
   }

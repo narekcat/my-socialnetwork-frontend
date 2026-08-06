@@ -5,24 +5,22 @@ stages:
   - build
 
 before_script:
-  - corepack enable
-  - corepack prepare pnpm@11.9.0 --activate
-  - pnpm install --frozen-lockfile
+  - npm ci
 
 lint:
   stage: verify
   script:
-    - pnpm lint
+    - npm run lint
 
 test:
   stage: verify
   script:
-    - pnpm test
+    - npm test
 
 build:
   stage: build
   script:
-    - pnpm build
+    - npm run build
   artifacts:
     paths:
       - dist/

@@ -20,22 +20,20 @@ The UI uses React 19, Redux Toolkit with RTK Query, React Router, and Vite. It i
 
 The application uses three local processes: MongoDB, the backend API, and the frontend development server. Start them in that order and leave the backend and frontend Git Bash windows open while using the application.
 
-### Requirements and one-time pnpm setup
+### Requirements and npm check
 
 - Node.js 24 or newer
-- pnpm 11.9.0
+- npm 11.19.0
 - MongoDB 8 locally, in Docker, or through MongoDB Atlas
 
-Confirm Node and activate the package-manager version recorded by the project:
+Confirm the Node.js and npm versions:
 
 ```bash
 node --version
-corepack enable
-corepack prepare pnpm@11.9.0 --activate
-pnpm --version
+npm --version
 ```
 
-If `pnpm --version` already reports pnpm 11, the Corepack commands can be skipped.
+The standard Node.js 24 installer includes npm. This project records npm 11.19.0 as its package-manager version.
 
 ### 1. Start MongoDB
 
@@ -59,8 +57,8 @@ Open Git Bash in the sibling `my-socialnetwork-backend` directory:
 
 ```bash
 [ -f .env ] || cp .env.example .env
-pnpm install --frozen-lockfile
-pnpm dev
+npm ci
+npm run dev
 ```
 
 The backend should report `server.started` on port `3030`. In another Git Bash window, verify it before starting the UI:
@@ -74,8 +72,8 @@ curl http://localhost:3030/api/v1/health
 Open another Git Bash window in `my-socialnetwork-frontend`:
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm dev
+npm ci
+npm run dev
 ```
 
 Open `http://localhost:5173`, register an account, and create the first post. Vite proxies `/api` to the backend at `http://localhost:3030`, so no frontend environment file is required for the normal local setup.
@@ -87,21 +85,21 @@ Press `Ctrl+C` in the frontend and backend terminals to stop them. A Docker-host
 - If the backend reports `server.start_failed`, confirm MongoDB is running and check `MONGODB_URI` in the backend `.env`.
 - If the health request works but the UI cannot load data, confirm the frontend is on port `5173`, the API is on `3030`, and `CLIENT_ORIGIN=http://localhost:5173`.
 - If either port is occupied, stop the previous process before retrying. Changing ports also requires updating the Vite proxy or backend CORS setting.
-- Use `pnpm install` again whenever `pnpm-lock.yaml` changes.
+- Use `npm ci` again whenever `package-lock.json` changes. Use `npm install` when intentionally changing dependencies.
 
 To verify a production frontend build locally:
 
 ```bash
-pnpm build
-pnpm preview
+npm run build
+npm run preview
 ```
 
 ## Quality checks
 
 ```bash
-pnpm lint
-pnpm test
-pnpm build
+npm run lint
+npm test
+npm run build
 ```
 
 ## Architecture
