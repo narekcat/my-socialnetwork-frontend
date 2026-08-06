@@ -18,7 +18,7 @@ The UI uses React 19, Redux Toolkit with RTK Query, React Router, and Vite. It i
 
 ## Run the full application locally
 
-The application uses three local processes: MongoDB, the backend API, and the frontend development server. Start them in that order and leave the backend and frontend PowerShell windows open while using the application.
+The application uses three local processes: MongoDB, the backend API, and the frontend development server. Start them in that order and leave the backend and frontend Git Bash windows open while using the application.
 
 ### Requirements and one-time pnpm setup
 
@@ -28,7 +28,7 @@ The application uses three local processes: MongoDB, the backend API, and the fr
 
 Confirm Node and activate the package-manager version recorded by the project:
 
-```powershell
+```bash
 node --version
 corepack enable
 corepack prepare pnpm@11.9.0 --activate
@@ -41,13 +41,13 @@ If `pnpm --version` already reports pnpm 11, the Corepack commands can be skippe
 
 Use an already-running local MongoDB service, or create a persistent local instance with Docker:
 
-```powershell
+```bash
 docker run --name my-socialnetwork-mongodb --publish 27017:27017 --volume my-socialnetwork-mongo-data:/data/db --detach mongo:8
 ```
 
 That `docker run` command is only needed the first time. On later days, start the existing container with:
 
-```powershell
+```bash
 docker start my-socialnetwork-mongodb
 ```
 
@@ -55,25 +55,25 @@ MongoDB Atlas also works. Put its connection string in the backend `.env` file a
 
 ### 2. Start the backend
 
-Open PowerShell in the sibling `my-socialnetwork-backend` directory:
+Open Git Bash in the sibling `my-socialnetwork-backend` directory:
 
-```powershell
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
+```bash
+[ -f .env ] || cp .env.example .env
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-The backend should report `server.started` on port `3030`. In another PowerShell window, verify it before starting the UI:
+The backend should report `server.started` on port `3030`. In another Git Bash window, verify it before starting the UI:
 
-```powershell
-Invoke-RestMethod http://localhost:3030/api/v1/health
+```bash
+curl http://localhost:3030/api/v1/health
 ```
 
 ### 3. Start the frontend
 
-Open another PowerShell window in `my-socialnetwork-frontend`:
+Open another Git Bash window in `my-socialnetwork-frontend`:
 
-```powershell
+```bash
 pnpm install --frozen-lockfile
 pnpm dev
 ```
@@ -91,7 +91,7 @@ Press `Ctrl+C` in the frontend and backend terminals to stop them. A Docker-host
 
 To verify a production frontend build locally:
 
-```powershell
+```bash
 pnpm build
 pnpm preview
 ```
