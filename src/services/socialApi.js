@@ -31,7 +31,10 @@ export const socialApi = createApi({
     }),
     logout: builder.mutation({
       query: () => ({ url: '/auth/logout', method: 'POST' }),
-      invalidatesTags: ['Session', 'Post', 'Profile', 'Comments'],
+      async onQueryStarted(_argument, { dispatch, queryFulfilled }) {
+        await queryFulfilled;
+        dispatch(socialApi.util.updateQueryData('getMe', undefined, () => null));
+      },
     }),
     getPosts: builder.query({
       query: ({ scope = 'global', author, before } = {}) => ({

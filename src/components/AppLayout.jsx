@@ -13,13 +13,16 @@ function NavItem({ to, children }) {
 
 export function AppLayout({ user, sessionLoading }) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [logout] = useLogoutMutation();
+  const [logout, { isLoading: isLoggingOut }] = useLogoutMutation();
   const navigate = useNavigate();
 
   async function handleLogout() {
-    await logout();
-    setMenuOpen(false);
-    navigate('/');
+    try {
+      await logout().unwrap();
+      navigate('/', { replace: true });
+    } finally {
+      setMenuOpen(false);
+    }
   }
 
   return (
@@ -57,7 +60,9 @@ export function AppLayout({ user, sessionLoading }) {
                   <div className="account-popover">
                     <Link to={`/u/${user.username}`} onClick={() => setMenuOpen(false)}>View profile</Link>
                     <Link to="/settings" onClick={() => setMenuOpen(false)}>Edit profile</Link>
-                    <button type="button" onClick={handleLogout}>Log out</button>
+                    <button type="button" onClick={handleLogout} disabled={isLoggingOut}>
+                      {isLoggingOut ? 'Logging out…' : 'Log out'}
+                    </button>
                   </div>
                 )}
               </div>
